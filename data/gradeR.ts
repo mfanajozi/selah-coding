@@ -1,0 +1,371 @@
+/* Selah Coding and Robotics - Grade R curriculum (CAPS FP Coding & Robotics).
+ * Grade R rules (per DBE Training Manual 2025):
+ *  - Move until obstacle (slide like a maze), arrows left/right/forward/back
+ *  - No turns (implied by arrow direction), no loops
+ *  - Theory: R1 (what is a robot), D2 (digital citizen), D3 (computing device);
+ *    D1/D6/D7 only Term 4; patterns C6 every week.
+ */
+
+import type { Grade } from "@/lib/types";
+
+export const gradeR: Grade = {
+  grade: "R",
+  title: "Grade R",
+  world: "Rainbow Starter",
+  subtitle: "My first robot steps",
+  color: "#f06292",
+  icon: "cub",
+  mode: "slide",
+  terms: [
+    /* ---------------- TERM 1 ---------------- */
+    {
+      term: 1,
+      activities: [
+        {
+          id: "gRt1a1",
+          kind: "maze",
+          strand: "coding",
+          caps: ["C1", "C3", "R6"],
+          title: "Slide to the House",
+          story: "Robo is a robot. Robots do exactly what your code says! Tap arrows to pack a code. Then press GO.",
+          data: {
+            grid: ["S . * . .", ". # . . .", ". . . . *", ". # . . .", ". . . . H"],
+            slide: true,
+            facing: null,
+            tray: ["U", "D", "L", "R"],
+            solution: ["R", "D"],
+            optimal: 2,
+            maxCards: 8,
+          },
+        },
+        {
+          id: "gRt1a2",
+          kind: "pattern",
+          strand: "patterns",
+          caps: ["C6", "C1"],
+          title: "What Comes Next?",
+          story: "Patterns repeat! Look at the cards. What comes next?",
+          data: {
+            mode: "next",
+            seq: ["star", "heart", "star", "heart", "?"],
+            options: ["star", "circle", "triangle"],
+            answer: 0,
+          },
+        },
+        {
+          id: "gRt1a3",
+          kind: "quiz",
+          strand: "robotics",
+          caps: ["R1", "D3", "D2"],
+          title: "Robots and Screens",
+          story: "Let's talk about robots and screens!",
+          data: {
+            questions: [
+              {
+                cap: "R1",
+                q: "Tap the robot!",
+                say: "Which one is a robot? Tap the robot!",
+                options: ["robot", "teddy", "ball"],
+                labels: ["Robot", "Teddy", "Ball"],
+                answer: 0,
+              },
+              {
+                cap: "D3",
+                q: "Tap the computing device!",
+                say: "A computing device works with information. Which one is a computing device?",
+                options: ["phone", "chair", "banana"],
+                labels: ["Phone", "Chair", "Banana"],
+                answer: 0,
+              },
+              {
+                cap: "D2",
+                q: "Screens are fun! What is the smart way to use them?",
+                say: "What is the smart way to use screens?",
+                options: ["screenAllDay", "screenBreaks"],
+                labels: ["Watch all day", "Take breaks and play outside"],
+                answer: 1,
+              },
+            ],
+          },
+        },
+        {
+          id: "gRt1a4",
+          kind: "build",
+          strand: "robotics",
+          caps: ["R5", "R6", "R1"],
+          title: "Build-a-Bot: Cleaning Robot",
+          story: "Robots are machines built by people. They cannot think - they follow code! Build a robot that can move and clean.",
+          data: {
+            required: ["body", "brain", "battery", "wheels", "toolBrush"],
+            parts: ["body", "brain", "sensorEye", "robotArm", "wheels", "battery", "toolBrush", "toolBell"],
+            specText: "My robot must MOVE and CLEAN the floor.",
+          },
+        },
+      ],
+    },
+    /* ---------------- TERM 2 ---------------- */
+    {
+      term: 2,
+      activities: [
+        {
+          id: "gRt2a1",
+          kind: "maze",
+          strand: "coding",
+          caps: ["C1", "C3", "C6", "R6"],
+          title: "Two Corners",
+          story: "Slide round the corners! Collect every star on the way.",
+          data: {
+            grid: ["S . * # .", "# # . . .", ". . * # .", ". . . . *", "# # # . H"],
+            slide: true,
+            facing: null,
+            tray: ["U", "D", "L", "R"],
+            solution: ["R", "D", "R", "D"],
+            optimal: 4,
+            maxCards: 10,
+          },
+        },
+        {
+          id: "gRt2a2",
+          kind: "pattern",
+          strand: "patterns",
+          caps: ["C6"],
+          title: "Colour Party",
+          story: "Red, blue, blue... repeat! What comes next?",
+          data: {
+            mode: "next",
+            seq: ["red", "blue", "blue", "red", "blue", "blue", "?"],
+            options: ["blue", "red", "heart"],
+            answer: 1,
+          },
+        },
+        {
+          id: "gRt2a3",
+          kind: "quiz",
+          strand: "robotics",
+          caps: ["R1", "R2", "D3"],
+          title: "Robot or Not?",
+          story: "Some things are robots. Some things are not!",
+          data: {
+            questions: [
+              {
+                cap: "R2",
+                q: "Tap the robot that cleans your house!",
+                say: "Which robot cleans the house all by itself?",
+                options: ["vacuumRobot", "dog", "ball"],
+                labels: ["Vacuum robot", "Dog", "Ball"],
+                answer: 0,
+              },
+              {
+                cap: "R1",
+                q: "Can a robot think by itself?",
+                say: "Can a robot think by itself?",
+                options: ["robotThink", "robotCode"],
+                labels: ["Yes, it thinks", "No! It follows code"],
+                answer: 1,
+              },
+              {
+                cap: "D3",
+                q: "When you play a game on a phone, you are using a...",
+                say: "When you play a game on a phone, you are using a what?",
+                options: ["device", "banana", "teddy"],
+                labels: ["Computing device", "Banana", "Teddy"],
+                answer: 0,
+              },
+            ],
+          },
+        },
+        {
+          id: "gRt2a4",
+          kind: "build",
+          strand: "robotics",
+          caps: ["R5", "R6", "R2"],
+          title: "Build-a-Bot: Night Watcher",
+          story: "Robots can have eyes that see in the dark! Build a robot that can see at night.",
+          data: {
+            required: ["body", "brain", "battery", "sensorEye", "wheels"],
+            parts: ["body", "brain", "sensorEye", "robotArm", "wheels", "battery", "toolBrush", "toolBell"],
+            specText: "My robot must SEE at night and move around.",
+          },
+        },
+      ],
+    },
+    /* ---------------- TERM 3 ---------------- */
+    {
+      term: 3,
+      activities: [
+        {
+          id: "gRt3a1",
+          kind: "maze",
+          strand: "coding",
+          caps: ["C1", "C3", "R6"],
+          title: "Zigzag Slide",
+          story: "Three slides and we are home! Can you find the way?",
+          data: {
+            grid: ["S . . # .", ". # . . .", ". . * . .", ". . . # .", ". . * * H"],
+            slide: true,
+            facing: null,
+            tray: ["U", "D", "L", "R"],
+            solution: ["R", "D", "R"],
+            optimal: 3,
+            maxCards: 10,
+          },
+        },
+        {
+          id: "gRt3a2",
+          kind: "debug",
+          strand: "coding",
+          caps: ["C3", "C4"],
+          title: "Bug Hunter!",
+          story: "Oh no! Robo followed the code but got lost. A BUG is a mistake in the code. Find the wrong card and fix it!",
+          data: {
+            grid: ["S * . . .", ". # . . .", ". . . . .", ". # . . .", ". . * . H"],
+            slide: false,
+            facing: null,
+            tray: ["U", "D", "L", "R"],
+            program: ["R", "R", "R", "D", "D", "D", "R", "R"],
+            bugIndex: 2,
+            fix: "D",
+            solution: ["R", "R", "D", "D", "D", "D", "R", "R"],
+            maxCards: 10,
+          },
+        },
+        {
+          id: "gRt3a3",
+          kind: "pattern",
+          strand: "patterns",
+          caps: ["C6", "C7"],
+          title: "Sun and Moon",
+          story: "Sun, moon, sun, moon... Finish the pattern!",
+          data: {
+            mode: "next",
+            seq: ["sun", "moon", "sun", "moon", "?"],
+            options: ["moon", "sun", "star"],
+            answer: 1,
+          },
+        },
+        {
+          id: "gRt3a4",
+          kind: "quiz",
+          strand: "digital",
+          caps: ["D7", "R2", "D3"],
+          title: "In and Out",
+          story: "Machines take something IN, do the work, and send something OUT!",
+          data: {
+            questions: [
+              {
+                cap: "R2",
+                q: "Which robot helps a doctor in a hospital?",
+                say: "Which robot helps doctors in hospitals?",
+                options: ["factoryRobot", "medicalRobot", "ball"],
+                labels: ["Factory robot", "Medical robot", "Ball"],
+                answer: 1,
+              },
+              {
+                cap: "D7",
+                q: "You press PLAY and music comes OUT. The music is the...",
+                say: "You press play and music comes out. The music is the what?",
+                options: ["output", "input", "banana"],
+                labels: ["Output", "Input", "Banana"],
+                answer: 0,
+              },
+              {
+                cap: "D3",
+                q: "Tap the computing device!",
+                say: "Which one is a computing device?",
+                options: ["tablet", "book", "apple"],
+                labels: ["Tablet", "Book", "Apple"],
+                answer: 0,
+              },
+            ],
+          },
+        },
+      ],
+    },
+    /* ---------------- TERM 4 ---------------- */
+    {
+      term: 4,
+      activities: [
+        {
+          id: "gRt4a1",
+          kind: "maze",
+          strand: "coding",
+          caps: ["C1", "C3", "C6"],
+          title: "Left, Down, Go!",
+          story: "Robo starts on the right side this time. Which arrows will you pack?",
+          data: {
+            grid: [". # . * S", ". # . * .", ". . . # .", "* . . * .", ". . # . H"],
+            slide: true,
+            facing: null,
+            tray: ["U", "D", "L", "R"],
+            solution: ["L", "D", "R", "D"],
+            optimal: 4,
+            maxCards: 10,
+          },
+        },
+        {
+          id: "gRt4a2",
+          kind: "pattern",
+          strand: "patterns",
+          caps: ["C6", "C7"],
+          title: "Triangle Tricks",
+          story: "Two triangles, one circle... What comes next?",
+          data: {
+            mode: "next",
+            seq: ["triangle", "triangle", "circle", "triangle", "triangle", "?"],
+            options: ["circle", "triangle", "square"],
+            answer: 0,
+          },
+        },
+        {
+          id: "gRt4a3",
+          kind: "quiz",
+          strand: "digital",
+          caps: ["D1", "R4", "D6"],
+          title: "Technology Everywhere",
+          story: "Technology is any tool that makes our lives easier!",
+          data: {
+            questions: [
+              {
+                cap: "D1",
+                q: "Technology is a tool that makes work easier. Tap the technology!",
+                say: "Technology is a tool that makes work easier. Which one is technology?",
+                options: ["hammer", "puppy", "flower"],
+                labels: ["Hammer", "Puppy", "Flower"],
+                answer: 0,
+              },
+              {
+                cap: "R4",
+                q: "Where do robots help people?",
+                say: "Where do robots help people?",
+                options: ["robotsHelp", "robotsNowhere"],
+                labels: ["Factories and hospitals", "Nowhere"],
+                answer: 0,
+              },
+              {
+                cap: "D6",
+                q: "How has technology changed our lives?",
+                say: "How has technology changed our lives?",
+                options: ["techTalk", "techNothing"],
+                labels: ["We can talk to family far away", "Nothing changed"],
+                answer: 0,
+              },
+            ],
+          },
+        },
+        {
+          id: "gRt4a4",
+          kind: "build",
+          strand: "robotics",
+          caps: ["R5", "R6", "R7", "R4"],
+          title: "Build-a-Bot: Grandpa's Helper",
+          story: "Robots can help people! Build a helper robot for Grandpa. It must hear him call and fetch things.",
+          data: {
+            required: ["body", "brain", "battery", "sensorEar", "robotArm", "wheels"],
+            parts: ["body", "brain", "sensorEye", "sensorEar", "robotArm", "wheels", "battery", "toolBrush"],
+            specText: "My robot must HEAR Grandpa and FETCH things with its arm.",
+          },
+        },
+      ],
+    },
+  ],
+};

@@ -1,0 +1,32 @@
+{
+  "name": "selah-coding-and-robotics-lms",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Selah Coding and Robotics - CAPS-compliant Coding & Robotics LMS for South African ECD and Foundation Phase learners (Grade R-3), rebuilt with Next.js and Nhost (auth + Postgres database).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:apply": "node --env-file-if-exists=.env.local --experimental-strip-types _local/db/apply-schema.mjs",
+    "db:seed": "node --env-file-if-exists=.env.local --experimental-strip-types _local/db/seed-users.mjs",
+    "db:seed-courses": "node --env-file-if-exists=.env.local --experimental-strip-types _local/db/seed-courses.mjs",
+    "db:reset-passwords": "node --env-file-if-exists=.env.local --experimental-strip-types _local/db/reset-passwords.mjs",
+    "db:bootstrap": "node --env-file-if-exists=.env.local --experimental-strip-types _local/db/nhost-bootstrap.mjs"
+  },
+  "dependencies": {
+    "@nhost/nhost-js": "^4.10.0",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}

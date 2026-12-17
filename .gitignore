@@ -1,0 +1,40 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+.vercel/
+*.tsbuildinfo
+
+# Generated Next.js types
+next-env.d.ts
+
+# Local-only tools, archives, database scripts and demo fixtures.
+# Nothing in this folder is required to build or run the Vercel deployment.
+_local/
+
+# Environment files - never commit secrets.
+.env
+.env.*
+!.env.example
+.env*.local
+
+# Secrets and certificates
+*.pem
+*.key
+*.crt
+nhost/.secrets
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
